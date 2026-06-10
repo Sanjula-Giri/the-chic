@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDFBF7;--blush:#E5C1B9;--rose:#BA8D84;--sepia:#3D312A;
+  --sepia-light:#6B5248;--blush-soft:#F5EAE7;--gold:#C9A96E;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Montserrat',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--sepia);font-family:var(--sans);font-size:14px;min-height:100vh;overflow-x:hidden}
+.article-card:hover .hover-zoom { transform: scale(1.05); }
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(253,251,247,0.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(186,141,132,0.2);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.nav-left,.nav-right{display:flex;gap:2rem;align-items:center}
+.nav-right{justify-content:flex-end}
+.nav-link{font-family:var(--sans);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sepia-light);text-decoration:none;transition:color 0.25s;cursor:pointer}
+.nav-link:hover,.nav-link.active{color:var(--sepia)}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.brand-logo {
+  height: 48px; /* Keeps the logo cleanly within the 68px navbar */
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* Helps the white background of the jpeg blend into your cream navbar */
+}
+.nav-icon-btn{background:none;border:none;cursor:pointer;color:var(--sepia-light);font-size:18px;transition:color 0.2s}
+.nav-icon-btn:hover{color:var(--sepia)}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 68px)}
+.page.active{display:block}
+
+/* HERO */
+.hero{max-width:1200px;margin:0 auto;padding:4rem 2rem 3rem;display:grid;grid-template-columns:1.2fr 0.8fr;gap:4rem;align-items:center;min-height:580px}
+.hero-image-wrap{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:#D4C5BF}
+.hero-img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-placeholder{width:100%;height:100%;background:linear-gradient(160deg,#D9C8C2 0%,#C4AEA8 50%,#B09A94 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem}
+.hero-placeholder-icon{font-size:48px;color:rgba(61,49,42,0.25)}
+.ribbon{position:absolute;top:28px;left:-8px;background:var(--sepia);color:var(--cream);font-family:var(--sans);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;padding:6px 18px 6px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%)}
+.hero-content{padding:2rem 0}
+.hero-category{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--rose);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+.hero-category::before{content:'';display:inline-block;width:32px;height:1px;background:var(--rose)}
+.hero-title{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:300;line-height:1.1;color:var(--sepia);margin-bottom:1.5rem;letter-spacing:0.02em}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-divider{width:48px;height:1px;background:var(--blush);margin-bottom:1.5rem}
+.hero-excerpt{font-size:14px;line-height:1.9;color:var(--sepia-light);margin-bottom:2rem;max-width:380px}
+.hero-meta{display:flex;align-items:center;gap:1rem;font-size:11px;color:var(--rose);letter-spacing:0.1em}
+.read-btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--sans);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sepia);border:1px solid var(--sepia);padding:10px 24px;cursor:pointer;transition:all 0.3s;background:transparent;text-decoration:none}
+.read-btn:hover{background:var(--sepia);color:var(--cream)}
+.read-btn svg{transition:transform 0.3s}
+.read-btn:hover svg{transform:translateX(4px)}
+
+/* SECTION HEADING */
+.section-head{max-width:1200px;margin:0 auto;padding:3rem 2rem 1.5rem;display:flex;align-items:center;gap:2rem}
+.section-head h2{font-family:var(--serif);font-weight:300;font-size:1.8rem;letter-spacing:0.1em;color:var(--sepia)}
+.section-rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(186,141,132,0.5),transparent)}
+.section-rule-left{flex:0 0 48px;height:1px;background:var(--blush)}
+
+/* ARTICLE GRID */
+.grid-section{max-width:1200px;margin:0 auto;padding:0 2rem 4rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2.5rem}
+.article-card{cursor:pointer;group:true}
+.card-img-wrap{aspect-ratio:3/4;overflow:hidden;background:#D9CBC6;position:relative;border-radius:1px;margin-bottom:1.2rem}
+.card-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(61,49,42,0.15);transition:transform 0.5s}
+.article-card:hover .card-placeholder{transform:scale(1.05)}
+.card-category{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rose);margin-bottom:0.6rem}
+.card-title{font-family:var(--serif);font-size:1.25rem;font-weight:300;line-height:1.25;color:var(--sepia);margin-bottom:0.6rem;transition:color 0.2s}
+.article-card:hover .card-title{color:var(--rose)}
+.card-excerpt{font-size:12px;line-height:1.8;color:var(--sepia-light);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:0.8rem}
+.card-meta{font-size:10px;color:var(--rose);letter-spacing:0.08em;display:flex;gap:0.75rem;align-items:center}
+.card-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--blush)}
+.card-glow{box-shadow:0 8px 32px rgba(229,193,185,0)}
+.article-card:hover .card-img-wrap{box-shadow:0 12px 40px rgba(186,141,132,0.35)}
+
+/* FEATURED ROW */
+.featured-row{max-width:1200px;margin:0 auto;padding:0 2rem 4rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem}
+.featured-main .card-img-wrap{aspect-ratio:3/4}
+.featured-sub .card-img-wrap{aspect-ratio:4/5}
+
+/* ARTICLE VIEW */
+.article-view{max-width:100%;background:var(--cream)}
+.article-hero-img{width:100%;height:480px;object-fit:cover;background:linear-gradient(160deg,#D9C8C2,#B09A94);display:flex;align-items:center;justify-content:center;font-size:6rem;color:rgba(61,49,42,0.15)}
+.article-body{max-width:720px;margin:0 auto;padding:3rem 2rem 5rem}
+.article-cat-badge{display:inline-block;font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--cream);background:var(--sepia);padding:5px 14px;margin-bottom:1.5rem}
+.article-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:300;line-height:1.1;color:var(--sepia);margin-bottom:1rem;letter-spacing:0.02em}
+.article-title em{font-style:italic;color:var(--rose)}
+.article-byline{display:flex;align-items:center;gap:1rem;margin:1.5rem 0 2.5rem;padding-bottom:2rem;border-bottom:1px dotted var(--blush)}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blush),var(--rose));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;color:var(--cream);flex-shrink:0}
+.byline-info p:first-child{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia)}
+.byline-info p:last-child{font-size:11px;color:var(--rose);margin-top:2px}
+.article-prose{font-size:15px;line-height:1.95;color:var(--sepia-light)}
+.article-prose p{margin-bottom:1.5rem}
+.pull-quote{margin:2.5rem 0;padding:2rem 2.5rem;border-left:2px solid var(--blush);position:relative}
+.pull-quote::before{content:'"';font-family:var(--serif);font-size:7rem;color:var(--blush);line-height:0;position:absolute;top:3.5rem;left:0.5rem;opacity:0.6}
+.pull-quote p{font-family:var(--serif);font-size:1.5rem;font-weight:300;line-height:1.4;color:var(--sepia);font-style:italic;padding-left:1.5rem}
+.article-back{display:inline-flex;align-items:center;gap:0.5rem;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose);cursor:pointer;margin-bottom:2rem;background:none;border:none;font-family:var(--sans)}
+.article-back:hover{color:var(--sepia)}
+
+/* CATEGORY PAGE */
+.cat-header{background:var(--sepia);color:var(--cream);padding:4rem 2rem;text-align:center}
+.cat-header h1{font-family:var(--serif);font-size:clamp(3rem,8vw,6rem);font-weight:300;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.5rem}
+.cat-header p{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--blush);margin-top:0.5rem}
+.cat-divider{width:48px;height:1px;background:var(--rose);margin:1rem auto}
+
+/* FOOTER */
+footer{background:var(--sepia);color:var(--cream);padding:4rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-brand{font-family:var(--serif);font-size:2.5rem;font-weight:300;letter-spacing:0.4em;text-align:center;margin-bottom:0.5rem}
+.footer-tagline{text-align:center;font-size:10px;letter-spacing:0.2em;color:var(--blush);margin-bottom:3rem}
+.footer-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:3rem;align-items:start;margin-bottom:3rem}
+.footer-links h4,.footer-newsletter h4{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--blush);margin-bottom:1.2rem}
+.footer-links ul{list-style:none}
+.footer-links ul li{margin-bottom:0.6rem}
+.footer-links ul li a,.footer-links ul li span{font-size:12px;color:rgba(253,251,247,0.65);text-decoration:none;cursor:pointer;transition:color 0.2s;letter-spacing:0.05em}
+.footer-links ul li a:hover,.footer-links ul li span:hover{color:var(--cream)}
+.footer-newsletter{text-align:center}
+.footer-newsletter p{font-family:var(--serif);font-size:1.1rem;font-weight:300;font-style:italic;color:rgba(253,251,247,0.75);margin-bottom:1.2rem;line-height:1.6}
+.email-row{display:flex;gap:0;max-width:340px;margin:0 auto}
+.email-row input{flex:1;background:rgba(253,251,247,0.08);border:1px solid rgba(229,193,185,0.3);border-right:none;padding:10px 14px;color:var(--cream);font-family:var(--sans);font-size:12px;outline:none}
+.email-row input::placeholder{color:rgba(253,251,247,0.35);font-size:11px;letter-spacing:0.08em}
+.email-row button{background:var(--rose);border:none;color:var(--cream);font-family:var(--sans);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;padding:10px 18px;cursor:pointer;transition:background 0.3s}
+.email-row button:hover{background:var(--blush)}
+.footer-bottom{border-top:1px solid rgba(229,193,185,0.15);padding-top:2rem;text-align:center;font-size:10px;color:rgba(253,251,247,0.35);letter-spacing:0.1em}
+.footer-vert-rule{width:1px;background:rgba(229,193,185,0.2);align-self:stretch;margin-top:1.5rem}
+
+/* TRANSITIONS */
+.fade-in{animation:fadeIn 0.5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.marquee-wrap{border-top:1px solid rgba(186,141,132,0.25);border-bottom:1px solid rgba(186,141,132,0.25);overflow:hidden;padding:10px 0;margin-bottom:1rem}
+.marquee-track{display:flex;gap:3rem;animation:marquee 28s linear infinite;white-space:nowrap;width:max-content}
+.marquee-track span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose)}
+.marquee-track .dot{color:var(--blush)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* COLORS for placeholders */
+.ph-fashion{background:linear-gradient(160deg,#C8BEB9 0%,#A89590 100%)}
+.ph-beauty{background:linear-gradient(160deg,#D4BEB8 0%,#C4A09A 100%)}
+.ph-culture{background:linear-gradient(160deg,#C2BDB4 0%,#A8A09A 100%)}
+.ph-history{background:linear-gradient(160deg,#BFB8A8 0%,#A09888 100%)}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <span class="nav-link active" onclick="showPage('home')">Fashion</span>
+      <span class="nav-link" onclick="showPage('beauty')">Beauty</span>
+    </div>
+    <div class="brand" onclick="showPage('home')">
+    <img src="chic-logo.jpg" alt="The Chic Fashion Magazine" class="brand-logo">
+    </div>
+    <div class="nav-right">
+      <span class="nav-link" onclick="showPage('culture')">Culture</span>
+      <span class="nav-link" onclick="showPage('history')">History</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active fade-in">
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Fashion</span><span class="dot">◆</span>
+      <span>Beauty</span><span class="dot">◆</span>
+      <span>Culture</span><span class="dot">◆</span>
+      <span>History</span><span class="dot">◆</span>
+      <span>Style</span><span class="dot">◆</span>
+      <span>Art</span><span class="dot">◆</span>
+      <span>Fashion</span><span class="dot">◆</span>
+      <span>Beauty</span><span class="dot">◆</span>
+      <span>Culture</span><span class="dot">◆</span>
+      <span>History</span><span class="dot">◆</span>
+      <span>Style</span><span class="dot">◆</span>
+      <span>Art</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-image-wrap" onclick="showArticle('the-return-of-quiet-luxury')">
+  <img src="https://www.pinterest.com/glamourgirl0307/old-money-outfits/" class="hero-img" alt="Cover Story" style="cursor:pointer">
+  <div class="ribbon">Cover Story</div>
+</div>
+    <div class="hero-content">
+      <div class="hero-category">Fashion</div>
+      <h1 class="hero-title">The Return of<br><em>Quiet Luxury</em><br>— and What It<br>Truly Means</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-excerpt">In a world saturated with logos and maximalism, the most powerful statement a woman can make is the refusal to shout. We explore the philosophy, the history, and the wardrobes behind fashion's most compelling return.</p>
+      <div class="hero-meta" style="margin-bottom:1.5rem">
+        <span>By Isabelle Fontaine</span>
+        <span>◆</span>
+        <span>June 2026</span>
+      </div>
+      <button class="read-btn" onclick="showArticle('the-return-of-quiet-luxury')">
+        Read the Story
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- LATEST STORIES -->
+  <div class="section-head">
+    <div class="section-rule-left"></div>
+    <h2>Latest Stories</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="grid-section" id="home-grid"></div>
+
+  <!-- BEAUTY SPOTLIGHT -->
+  <div class="section-head">
+    <div class="section-rule-left"></div>
+    <h2>Beauty Dispatch</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="grid-section" id="beauty-grid"></div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">THE CHIC</div>
+      <div class="footer-tagline">Fashion · Beauty · Culture · History</div>
+      <div class="footer-grid">
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><span onclick="showPage('home')">Fashion</span></li>
+            <li><span onclick="showPage('beauty')">Beauty</span></li>
+            <li><span onclick="showPage('culture')">Culture</span></li>
+            <li><span onclick="showPage('history')">History</span></li>
+          </ul>
+        </div>
+        <div class="footer-vert-rule"></div>
+        <div class="footer-newsletter">
+          <h4>The Inner Circle</h4>
+          <p>"Follow us so you don't miss<br>what's coming next."</p>
+          <div class="email-row">
+            <input type="email" placeholder="Your email address">
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 THE CHIC · All Rights Reserved · A Tribute to Effortless Confidence</div>
+    </div>
+  </footer>
+</div>
+
+<!-- CATEGORY PAGES -->
+<div id="page-fashion" class="page fade-in">
+  <div class="cat-header">
+    <h1>Fashion</h1>
+    <div class="cat-divider"></div>
+    <p>Elegance as a way of being</p>
+  </div>
+  <div class="section-head"><div class="section-rule-left"></div><h2>All Fashion Stories</h2><div class="section-rule"></div></div>
+  <div class="grid-section" id="fashion-grid"></div>
+  <footer><div class="footer-inner"><div class="footer-brand">THE CHIC</div><div class="footer-tagline">Fashion · Beauty · Culture · History</div><div class="footer-bottom" style="margin-top:2rem;border-top:1px solid rgba(229,193,185,0.15);padding-top:2rem">© 2026 THE CHIC · All Rights Reserved</div></div></footer>
+</div>
+
+<div id="page-beauty" class="page fade-in">
+  <div class="cat-header">
+    <h1>Beauty</h1>
+    <div class="cat-divider"></div>
+    <p>Ritual, radiance & romance</p>
+  </div>
+  <div class="section-head"><div class="section-rule-left"></div><h2>All Beauty Stories</h2><div class="section-rule"></div></div>
+  <div class="grid-section" id="beauty-cat-grid"></div>
+  <footer><div class="footer-inner"><div class="footer-brand">THE CHIC</div><div class="footer-tagline">Fashion · Beauty · Culture · History</div><div class="footer-bottom" style="margin-top:2rem;border-top:1px solid rgba(229,193,185,0.15);padding-top:2rem">© 2026 THE CHIC · All Rights Reserved</div></div></footer>
+</div>
+
+<div id="page-culture" class="page fade-in">
+  <div class="cat-header">
+    <h1>Culture</h1>
+    <div class="cat-divider"></div>
+    <p>Art, film & the feminine gaze</p>
+  </div>
+  <div class="section-head"><div class="section-rule-left"></div><h2>All Culture Stories</h2><div class="section-rule"></div></div>
+  <div class="grid-section" id="culture-grid"></div>
+  <footer><div class="footer-inner"><div class="footer-brand">THE CHIC</div><div class="footer-tagline">Fashion · Beauty · Culture · History</div><div class="footer-bottom" style="margin-top:2rem;border-top:1px solid rgba(229,193,185,0.15);padding-top:2rem">© 2026 THE CHIC · All Rights Reserved</div></div></footer>
+</div>
+
+<div id="page-history" class="page fade-in">
+  <div class="cat-header">
+    <h1>History</h1>
+    <div class="cat-divider"></div>
+    <p>The women who shaped everything</p>
+  </div>
+  <div class="section-head"><div class="section-rule-left"></div><h2>All History Stories</h2><div class="section-rule"></div></div>
+  <div class="grid-section" id="history-grid"></div>
+  <footer><div class="footer-inner"><div class="footer-brand">THE CHIC</div><div class="footer-tagline">Fashion · Beauty · Culture · History</div><div class="footer-bottom" style="margin-top:2rem;border-top:1px solid rgba(229,193,185,0.15);padding-top:2rem">© 2026 THE CHIC · All Rights Reserved</div></div></footer>
+</div>
+
+<!-- ARTICLE VIEW -->
+<div id="page-article" class="page fade-in">
+  <div id="article-content"></div>
+</div>
+
+<script>
+const articles = [
+  {
+    slug: 'the-return-of-quiet-luxury',
+    category: 'Fashion',
+    catClass: 'ph-fashion',
+    title: 'The Return of Quiet Luxury — and What It Truly Means',
+    excerpt: 'In a world saturated with logos and maximalism, the most powerful statement is the refusal to shout.',
+    author: 'Isabelle Fontaine',
+    initials: 'IF',
+    date: 'June 2026',
+    readTime: '8 min read',
+    image: 'https://imgs.search.brave.com/gRWS1HnldB7O7T48RJ8uF8mVpSFZKBuv8suY9-7Rw8g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzhhLzcw/L2MwLzhhNzBjMDVh/NTUxNTUzNWEwYWI5/Mjg1MjE5Mzc1OGMz/LmpwZw', 
+    content: `<p>There is a particular kind of woman who has always understood that the most subversive thing she can do is to appear perfectly, almost boringly, composed. She wears cashmere the colour of heavy cream. Her shoes are Italian, unadorned, resolute. You might not immediately notice her. That is precisely the point.</p>
+    <p>Quiet luxury — that now-ubiquitous phrase — did not spring from a TikTok trend. It was always there, waiting. In the understated wardrobe of a certain kind of Parisian woman who never needed to declare her taste because she simply possessed it. In the halls of institutions where women of substance dressed in a way that communicated authority through restraint, not excess.</p>`,
+    pullquote: 'The woman who dresses quietly is not hiding. She is refusing to perform for anyone but herself.',
+    content2: `<p>What makes this moment different, fashion historians argue, is the cultural exhaustion that precedes it. After years of branded loudness — logos on logos, maximalism as personality — the pendulum was always going to swing. And when it did, it swung decisively toward the elegant, the considered, and the lasting.</p>
+    <p>The wardrobe is not simply about clothes. It is about the decision to exist on your own terms. To curate rather than accumulate. To invest in pieces that will outlast trends because they were never of the trend to begin with. A well-cut blazer in a neutral tone. A silk blouse that does everything without asking for anything.</p>
+    <p>This is not minimalism for its own sake. It is intention — and that, ultimately, is the most luxurious thing of all.</p>`
+  },
+  {
+    slug: 'the-art-of-the-french-manicure',
+    category: 'Beauty',
+    catClass: 'ph-beauty',
+    title: 'The French Manicure Is Having a Renaissance — On Its Own Terms',
+    excerpt: 'From bridal suites to street style, the classic returns transformed, subversive, and utterly relevant.',
+    author: 'Céleste Morel',
+    initials: 'CM',
+    date: 'May 2026',
+    readTime: '5 min read',
+    icon: '💅',
+    content: `<p>The French manicure was dismissed for years as the province of the early 2000s, of mall salons and bridesmaids. Then, quietly — as the best reinventions always happen — it returned. Not as nostalgia, but as conversation.</p>
+    <p>Today's iteration is something else entirely. The tips are elongated, sometimes reversed, occasionally in sage or rose-beige instead of the clinical white of its predecessor. Nail artists in London and Seoul are stretching the form while honouring the architecture. The result feels both ancient and absolutely now.</p>`,
+    pullquote: 'The nail is a small canvas. What you choose to do with it says more than you might think.',
+    content2: `<p>There is something philosophically interesting about the French manicure's return. It was considered passé precisely because it was everywhere — then it disappeared, aged, and returned as something you might encounter on a runway or in the pages of the most discerning style publications.</p>
+    <p>What it represents now is a kind of knowing restraint. The woman who wears the French manicure in 2026 is not unaware of its history. She is in conversation with it.</p>`
+  },
+  {
+    slug: 'coco-chanel-and-the-politics-of-simplicity',
+    category: 'History',
+    catClass: 'ph-history',
+    title: 'Coco Chanel and the Revolutionary Politics of Simplicity',
+    excerpt: 'A century after she liberated women\'s bodies from the corset, her ideas are still the most radical in the room.',
+    author: 'Margaux Delacroix',
+    initials: 'MD',
+    date: 'April 2026',
+    readTime: '11 min read',
+    icon: '📜',
+    content: `<p>In 1916, Gabrielle Bonheur Chanel did something that no designer before her had dared: she made poverty chic. Borrowing jersey fabric from her lover's sporting wardrobe, she constructed garments that hung from the shoulder rather than armoured the body. Women could move. Women could breathe. Women could, for the first time in decades of fashion history, simply be.</p>
+    <p>The backlash was immediate and it was snobbishly predictable. Proper women, the old guard insisted, wore structure. They wore statement. They wore discomfort as a badge of social rank. Chanel's response was to sell out every single thing she made.</p>`,
+    pullquote: 'Fashion fades, only style remains the same. She understood this when it was not yet fashionable to understand it.',
+    content2: `<p>What Chanel gave women was not merely a new silhouette. She gave them the right to be taken seriously in a form that did not require them to perform an exaggerated femininity. The little black dress — that masterwork of democratic dressing — was her manifesto made fabric: accessible to many, refined by anyone who wore it well.</p>
+    <p>A century later, we return to her ideas not out of reverence but out of recognition. In every conversation about quiet luxury, intentional dressing, and the rejection of performative fashion, her shadow falls long and certain.</p>`
+  },
+  {
+    slug: 'the-women-of-impressionism',
+    category: 'Culture',
+    catClass: 'ph-culture',
+    title: 'The Women the Impressionists Forgot — And Those Who Never Forgot Themselves',
+    excerpt: 'Beyond Monet\'s gardens and Renoir\'s luncheons, a generation of women painters remade what art could be.',
+    author: 'Adrienne Villeneuve',
+    initials: 'AV',
+    date: 'March 2026',
+    readTime: '9 min read',
+    icon: '🎨',
+    content: `<p>Ask someone to name an Impressionist and they will say Monet. Degas. Renoir. Perhaps, if they have spent time in a museum, Pissarro or Sisley. They will almost certainly not say Berthe Morisot, though she showed at all but one of the Impressionist exhibitions. They will not say Mary Cassatt, though her paintings of domestic intimacy are among the most emotionally precise works of the movement.</p>
+    <p>The story of Impressionism is, in part, a story of the same erasure that has followed women artists across centuries. But it is also, when you look closely enough, a story of extraordinary resilience and extraordinary vision.</p>`,
+    pullquote: 'Morisot painted women as subjects of their own lives, not objects of men\'s reveries. That was the revolution.',
+    content2: `<p>Berthe Morisot's brushwork was faster, freer, and more emotionally urgent than many of her contemporaries'. She painted women reading, nursing, standing in gardens — not as symbols of bourgeois domesticity but as people inhabiting full interior lives. The critic who called her work "charming" was missing the point by roughly the distance of a century.</p>
+    <p>To revisit these paintings now is to see them in full: not footnotes to the movement, but its nerve centre. The Impressionist revolution was partly theirs.</p>`
+  },
+  {
+    slug: 'scent-as-memoir',
+    category: 'Beauty',
+    catClass: 'ph-beauty',
+    title: 'Scent as Memoir: How Perfume Becomes the Most Personal Archive',
+    excerpt: 'Every bottle holds a story. In the age of signature fragrance, wearing a scent is an act of autobiography.',
+    author: 'Céleste Morel',
+    initials: 'CM',
+    date: 'May 2026',
+    readTime: '6 min read',
+    icon: '🌸',
+    content: `<p>There is a perfume I wore at twenty-two that I cannot smell without returning — viscerally, almost painfully — to a particular apartment in Lyon with the windows always open onto a courtyard of wet cobblestones. The scent was not remarkable. A department store floral, discontinued now. But it carries an entire year of my life in its sillage.</p>
+    <p>Perfumers talk about this phenomenon with the reverence it deserves. Of all the senses, smell is the most directly wired to the limbic system — the brain's seat of emotion and memory. A scent bypasses analysis and arrives, whole and unmediated, as feeling.</p>`,
+    pullquote: 'To choose a fragrance deliberately is to write a line of autobiography in a medium that cannot lie.',
+    content2: `<p>The modern perfume landscape has never been more interesting, or more personal. Niche houses — Maison Margiela, Le Labo, Serge Lutens — have made interiority their brand, creating scents designed not to appeal to everyone but to speak precisely to someone. The woman who wears Carnal Flower is not the woman who wears Shalimar, and both know it.</p>
+    <p>In choosing our scent, we are not choosing a smell. We are choosing a self — or at least, the self we intend to carry with us into each room we enter.</p>`
+  },
+  {
+    slug: 'the-sari-and-the-global-stage',
+    category: 'Culture',
+    catClass: 'ph-culture',
+    title: 'The Sari and the Global Stage: A Fabric That Has Always Known Its Worth',
+    excerpt: 'Five meters of unstitched cloth. Six thousand years of history. And a political statement hiding in plain sight.',
+    author: 'Priya Ramanathan',
+    initials: 'PR',
+    date: 'June 2026',
+    readTime: '10 min read',
+    icon: '✨',
+    content: `<p>In diplomatic photographs, in award ceremonies, in the corridors of parliaments, the sari appears with a regularity that Western fashion journalism has only recently begun to treat with the attention it deserves. This is, of course, an oversight that says more about the limitations of that journalism than about the garment itself.</p>
+    <p>The sari predates recorded history. Figurines from the Indus Valley Civilisation, some five thousand years old, show women draped in fabric that scholars identify as the garment's earliest ancestor. It has, in other words, been doing this considerably longer than the blazer.</p>`,
+    pullquote: 'A woman in a sari is not making a cultural statement. She is simply dressed. That is the point.',
+    content2: `<p>What makes the sari remarkable — beyond its extraordinary breadth of regional variation, its range of fabrics from Kanjivaram silk to Jamdani muslin, its hundreds of draping styles — is its fundamental philosophy. It is unstructured. It drapes, it wraps, it accommodates the body rather than demanding the body accommodate it.</p>
+    <p>In that sense, perhaps, it was always ahead of fashion.</p>`
+  },
+  {
+    slug: 'the-ballerina-bun-deconstructed',
+    category: 'Fashion',
+    catClass: 'ph-fashion',
+    title: 'The Ballerina Bun, Deconstructed: Why This Silhouette Never Leaves',
+    excerpt: 'From the Royal Opera House to the runway, the sleek updo endures as the ultimate expression of effortful effortlessness.',
+    author: 'Isabelle Fontaine',
+    initials: 'IF',
+    date: 'April 2026',
+    readTime: '5 min read',
+    icon: '🩰',
+    content: `<p>The ballerina bun is not actually worn by most ballerinas the way we imagine. In class, yes — tight, pinned, unforgiving. But offstage, the aesthetic is looser, more lived-in, the chignon that suggests disciplined beauty without announcing it. This is, precisely, what makes it so eternally covetable.</p>
+    <p>Fashion's relationship with the ballet is long and occasionally overwrought. But the bun — that particular silhouette — transcends trend because it transcends image. It is functional. It is architectural. It reveals the neck, elevates the posture, and suggests, without quite stating, a person who moves through the world with intention.</p>`,
+    pullquote: 'The woman with the perfect low bun has made a choice that is simultaneously practical and philosophical.',
+    content2: `<p>On the runway, its reinterpretations are endless: loose tendrils at Valentino, severe centre-parts at Jacquemus, embellished with pins and pearls at Simone Rocha. Each version speaks to the same underlying truth — that the pulled-back face, the elongated neckline, the visible architecture of bone and hair working together, is one of fashion's most reliable forms of beauty.</p>`
+  },
+  {
+    slug: 'diane-de-poitiers',
+    category: 'History',
+    catClass: 'ph-history',
+    title: 'Diane de Poitiers: The Original Power Dressing Icon the History Books Underestimated',
+    excerpt: 'She was twenty years older than a king and wore his heart like a jewel. Her wardrobe was her armour.',
+    author: 'Margaux Delacroix',
+    initials: 'MD',
+    date: 'February 2026',
+    readTime: '12 min read',
+    icon: '👑',
+    content: `<p>In 1536, when Henry II of France was twenty-eight and in the full vigour of his reign, his favourite companion and confidante was Diane de Poitiers, a woman of forty-seven who had already outlived a husband and raised her children to adulthood. That she retained Henry's devotion for the remaining years of his life was not, as her enemies insisted, the work of dark arts. It was the work of extraordinary intelligence, extraordinary physical discipline, and an understanding of power so sophisticated that it still reads as modern.</p>`,
+    pullquote: 'She wore black and white in an era of elaborate colour — not from mourning, but from an understanding that simplicity is its own power.',
+    content2: `<p>Diane de Poitiers understood something that many who have written about her have missed: that a woman of true authority does not need the costume of authority. She wore black and white throughout her later years — a radical aesthetic choice in an era of Venetian reds and Tudor gold. The mourning palette, yes. But also the palette of contrast, of certainty, of a woman who had decided exactly who she was and dressed accordingly.</p>
+    <p>Her legacy is not, as posterity has sometimes suggested, merely romantic. It is political. She was the most powerful woman in France for more than two decades. She dressed the part she had written herself.</p>`
+  }
+];
+
+function phStyle(cls){
+  const map={
+    'ph-fashion':'linear-gradient(160deg,#C8BEB9 0%,#A89590 100%)',
+    'ph-beauty':'linear-gradient(160deg,#D4BEB8 0%,#C4A09A 100%)',
+    'ph-culture':'linear-gradient(160deg,#C2BDB4 0%,#A8A09A 100%)',
+    'ph-history':'linear-gradient(160deg,#BFB8A8 0%,#A09888 100%)'
+  };
+  return map[cls]||map['ph-fashion'];
+}
+
+function makeCard(art,featured=false){
+  return `<div class="article-card" onclick="showArticle('${art.slug}')">
+    <div class="card-img-wrap">
+      <img src="${art.image}" alt="${art.title}" style="width:100%; height:100%; object-fit:cover; transition:transform 0.5s;" class="hover-zoom">
+    </div>
+    <div class="card-category">${art.category}</div>
+    <div class="card-title">${art.title}</div>
+    <div class="card-excerpt">${art.excerpt}</div>
+    <div class="card-meta">
+      <span>${art.author}</span>
+      <div class="card-meta-dot"></div>
+      <span>${art.readTime}</span>
+    </div>
+  </div>`;
+}
+
+function renderGrids(){
+  const fashion=articles.filter(a=>a.category==='Fashion');
+  const beauty=articles.filter(a=>a.category==='Beauty');
+  const culture=articles.filter(a=>a.category==='Culture');
+  const history=articles.filter(a=>a.category==='History');
+  
+  const allLatest=articles.filter(a=>a.slug!=='the-return-of-quiet-luxury').slice(0,4);
+  document.getElementById('home-grid').innerHTML=allLatest.map(a=>makeCard(a)).join('');
+  document.getElementById('beauty-grid').innerHTML=beauty.map(a=>makeCard(a)).join('');
+  document.getElementById('fashion-grid').innerHTML=fashion.map(a=>makeCard(a)).join('');
+  document.getElementById('beauty-cat-grid').innerHTML=beauty.map(a=>makeCard(a)).join('');
+  document.getElementById('culture-grid').innerHTML=culture.map(a=>makeCard(a)).join('');
+  document.getElementById('history-grid').innerHTML=history.map(a=>makeCard(a)).join('');
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  window.scrollTo(0,0);
+  if(name==='home') document.querySelectorAll('.nav-link')[0].classList.add('active');
+}
+
+function showArticle(slug){
+  const art=articles.find(a=>a.slug===slug);
+  if(!art)return;
+  
+  const html=`
+    <img src="${art.image}" class="article-hero-img" alt="${art.title}">
+    <div class="article-body">
+      <button class="article-back" onclick="showPage('home')">
+        ← Back to The Chic
+      </button>
+      <span class="article-cat-badge">${art.category}</span>
+      <h1 class="article-title">${art.title}</h1>
+      <div class="article-byline">
+        <div class="author-avatar">${art.initials}</div>
+        <div class="byline-info">
+          <p>${art.author}</p>
+          <p>${art.date} &nbsp;·&nbsp; ${art.readTime}</p>
+        </div>
+      </div>
+      <div class="article-prose">
+        ${art.content}
+        <div class="pull-quote"><p>${art.pullquote}</p></div>
+        ${art.content2}
+      </div>
+    </div>
+    <footer style="background:var(--sepia);color:var(--cream);padding:3rem 2rem;text-align:center">
+      <div class="footer-brand">THE CHIC</div>
+      <div class="footer-tagline">Fashion · Beauty · Culture · History</div>
+      <div style="margin-top:2rem;border-top:1px solid rgba(229,193,185,0.15);padding-top:2rem;font-size:10px;color:rgba(253,251,247,0.35);letter-spacing:0.1em">© 2026 THE CHIC · All Rights Reserved</div>
+    </footer>`;
+    
+  document.getElementById('article-content').innerHTML=html;
+  showPage('article');
+}
+
+renderGrids();
+</script>
+</body>
+</html>
